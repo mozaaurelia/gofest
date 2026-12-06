@@ -78,7 +78,6 @@ const styles = StyleSheet.create({
   titleWrap: {
     flex: 1,
     marginHorizontal: 8,
-    alignItems: "center",
   },
   title: {
     fontSize: 14,

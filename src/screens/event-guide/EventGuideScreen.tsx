@@ -5,16 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { getConcertDetailById } from "@/constants/concert-detail-data";
 import { useTranslation } from "@/context/language-context";
 import { eventAddress, eventDate, eventSubtitle } from "@/utils/event-i18n";
-import {
-  BringGuideIcon,
-  EventGuideHeader,
-  EventGuideHelpCard,
-  EventGuideHero,
-  EventGuideSection,
-  LocationGuideIcon,
-  RulesGuideIcon,
-  ScheduleGuideIcon,
-} from "@/components/event-guide";
+import { EventGuideHeader, EventGuideSectionHeader, EventGuideContent } from "@/components/event-guide";
 import { OnboardingBackground } from "@/components/onboarding";
 
 export default function EventGuideScreen() {
@@ -24,60 +15,21 @@ export default function EventGuideScreen() {
 
   if (!concert) return null;
 
-  const subtitle = eventSubtitle(t, concert);
-
-  const sections = [
-    {
-      key: "schedule",
-      icon: <ScheduleGuideIcon />,
-      title: t("eventGuide.schedule.title"),
-      items: [
-        t("eventGuide.schedule.gate"),
-        t("eventGuide.schedule.show", { time: concert.timeRange }),
-        t("eventGuide.schedule.arrive"),
-      ],
-    },
-    {
-      key: "bring",
-      icon: <BringGuideIcon />,
-      title: t("eventGuide.bring.title"),
-      items: [t("eventGuide.bring.evoucher"), t("eventGuide.bring.id"), t("eventGuide.bring.wristband")],
-    },
-    {
-      key: "rules",
-      icon: <RulesGuideIcon />,
-      title: t("eventGuide.rules.title"),
-      items: [t("eventGuide.rules.prohibited"), t("eventGuide.rules.reentry"), t("eventGuide.rules.smoking")],
-    },
-    {
-      key: "location",
-      icon: <LocationGuideIcon />,
-      title: t("eventGuide.location.title"),
-      items: [eventAddress(t, concert), t("eventGuide.location.transport")],
-    },
-  ];
+  const title = `${concert.title} ${eventSubtitle(t, concert) ?? ""}`.trim();
+  const displayTitle = title.length > 32 ? `${title.slice(0, 32)}...` : title;
+  const subtitle = `${eventDate(t, concert)} • ${eventAddress(t, concert)}`;
 
   return (
     <SafeAreaView style={styles.container} edges={["top", "bottom"]}>
       <OnboardingBackground />
-      <EventGuideHeader title={t("eventGuide.header")} subtitle={concert.title} />
+      <EventGuideHeader title={displayTitle} subtitle={subtitle} />
 
-      <ScrollView bounces contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <EventGuideHero
-          label={t("eventGuide.heroLabel")}
-          title={concert.title}
-          subtitle={subtitle ?? ""}
-          date={`${eventDate(t, concert)} • ${concert.timeRange}`}
-          address={eventAddress(t, concert)}
-        />
+      <ScrollView bounces contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <EventGuideSectionHeader />
 
-        {sections.map((section) => (
-          <EventGuideSection key={section.key} icon={section.icon} title={section.title} items={section.items} />
-        ))}
+        <View style={styles.divider} />
 
-        <EventGuideHelpCard title={t("eventGuide.help.title")} body={t("eventGuide.help.body")} />
-
-        <View style={styles.bottomSpace} />
+        <EventGuideContent timeRange={concert.timeRange} address={eventAddress(t, concert)} />
       </ScrollView>
     </SafeAreaView>
   );
@@ -86,12 +38,13 @@ export default function EventGuideScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F7F9FB",
+    backgroundColor: "transparent",
   },
-  content: {
+  scrollContent: {
     flexGrow: 1,
   },
-  bottomSpace: {
-    height: 28,
+  divider: {
+    height: 8,
+    backgroundColor: "#F0F2F4",
   },
 });

@@ -147,7 +147,7 @@ export default function HeroCarousel() {
 
           <View style={styles.bottomArea}>
             <Text style={styles.hint}>{t("home.hint")}</Text>
-            <NewEventBanner onPress={() => router.push("/(tabs)/ticket")} />
+            <NewEventBanner onPress={() => router.push("/(tabs)/kalender")} />
           </View>
         </SafeAreaView>
       </View>
