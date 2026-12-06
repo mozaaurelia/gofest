@@ -7,7 +7,6 @@ import usePaymentTimer from "@/hooks/use-payment-timer";
 import { OnboardingBackground } from "@/components/onboarding";
 import {
   PaymentBottomBar,
-  PaymentBrandFooter,
   PaymentDetailSection,
   PaymentMethodSection,
   PaymentPromoBanner,
@@ -84,7 +83,6 @@ export default function PaymentScreen() {
             total={total}
           />
           <PaymentProtectionCard />
-          <PaymentBrandFooter />
         </View>
       </ScrollView>
 

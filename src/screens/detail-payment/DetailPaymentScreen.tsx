@@ -14,7 +14,6 @@ import { OnboardingBackground } from "@/components/onboarding";
 import { useAuth } from "@/context/auth-context";
 import {
   DetailPaymentBottomBar,
-  DetailPaymentBrandFooter,
   DetailPaymentMethodCard,
   DetailPaymentSummary,
   DetailPaymentTicketCard,
@@ -102,8 +101,6 @@ export default function DetailPaymentScreen() {
             platform={PAYMENT_FEES.platform}
             total={total}
           />
-
-          <DetailPaymentBrandFooter />
         </View>
       </ScrollView>
 
