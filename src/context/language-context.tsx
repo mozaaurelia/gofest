@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from "react";
-import { translations, Language, getTranslation } from "@/constants/translations";
+import { Language, getTranslation } from "@/constants/translations";
 
 type LanguageContextType = {
   language: Language;

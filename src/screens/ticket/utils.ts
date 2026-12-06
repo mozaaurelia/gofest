@@ -1,4 +1,4 @@
-import { CALENDAR_EVENTS, CalendarEvent } from "@/constants/calendar-data";
+import { CalendarEvent } from "@/constants/calendar-data";
 import { CONCERT_DETAILS } from "@/constants/concert-detail-data";
 
 // Empty by default so empty-state (like reference) shows. Ganti ke CALENDAR_EVENTS.slice(0,3) jika mau demo dengan data.

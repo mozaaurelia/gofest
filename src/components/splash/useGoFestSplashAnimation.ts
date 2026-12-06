@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Easing, runOnJS, useSharedValue, withDelay, withSequence, withTiming } from "react-native-reanimated";
 
 const EASE_OUT = Easing.out(Easing.cubic);
@@ -10,6 +10,11 @@ export function useGoFestSplashAnimation(onFinish: () => void) {
   const logoScale = useSharedValue(0.78);
   const exitOpacity = useSharedValue(1);
   const exitScale = useSharedValue(1);
+  const onFinishRef = useRef(onFinish);
+
+  useEffect(() => {
+    onFinishRef.current = onFinish;
+  }, [onFinish]);
 
   useEffect(() => {
     bgOpacity.value = withTiming(1, { duration: 260, easing: Easing.linear });
@@ -29,11 +34,11 @@ export function useGoFestSplashAnimation(onFinish: () => void) {
     exitOpacity.value = withDelay(
       1900,
       withTiming(0, { duration: 380, easing: EASE_IN }, (finished) => {
-        if (finished) runOnJS(onFinish)();
+        if (finished) runOnJS(onFinishRef.current)();
       })
     );
     exitScale.value = withDelay(1900, withTiming(0.97, { duration: 380, easing: EASE_IN }));
-  }, []);
+  }, [bgOpacity, exitOpacity, exitScale, logoOpacity, logoScale]);
 
   return {
     bgOpacity,

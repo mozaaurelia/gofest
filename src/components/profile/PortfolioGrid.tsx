@@ -8,15 +8,6 @@ type Props = {
   items: PortfolioItem[];
 };
 
-function EmptyState({ label }: { label: string }) {
-  return (
-    <View style={styles.emptyWrap}>
-      <Text style={styles.emptyTitle}>{label}</Text>
-      <Text style={styles.emptySubtitle}>Konten akan muncul di sini</Text>
-    </View>
-  );
-}
-
 export function PortfolioGrid({ activeTab, items }: Props) {
   if (activeTab === "about") {
     return (
@@ -128,19 +119,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#6B7583",
     marginTop: 3,
-  },
-  emptyWrap: {
-    alignItems: "center",
-    paddingVertical: 28,
-    gap: 6,
-  },
-  emptyTitle: {
-    fontSize: 14,
-    fontWeight: "800",
-    color: "#1A1E2E",
-  },
-  emptySubtitle: {
-    fontSize: 12,
-    color: "#9AA0A8",
   },
 });

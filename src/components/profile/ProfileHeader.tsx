@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 
 const PURPLE = "#C6A3FF";
-const PURPLE_DARK = "#B18CFF";
 
 type Props = {
   children?: React.ReactNode;

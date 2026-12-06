@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, View, Text } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Svg, { Rect, Path, Circle } from "react-native-svg";
 import type { PortfolioItem } from "./types";
 

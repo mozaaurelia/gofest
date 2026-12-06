@@ -21,7 +21,7 @@ export default function MetallicBackground({ style }: Props) {
 
   useEffect(() => {
     shimmer.value = withRepeat(withTiming(1, { duration: 2200, easing: Easing.inOut(Easing.ease) }), -1, true);
-  }, []);
+  }, [shimmer]);
 
   const sweepStyle = useAnimatedStyle(() => ({
     transform: [
