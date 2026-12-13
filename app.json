@@ -1,23 +1,31 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "Gofest",
+    "slug": "gofest-mobile",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
-    "scheme": "mobile",
-    "userInterfaceStyle": "automatic",
+    "scheme": "gofest",
+    "userInterfaceStyle": "light",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "supportsTablet": true,
+      "bundleIdentifier": "id.gofest.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Gofest membutuhkan izin kamera untuk memindai QR tiket peserta dan memilih foto profil atau poster acara.",
+        "NSPhotoLibraryUsageDescription": "Gofest membutuhkan akses galeri untuk memilih foto profil, logo organisasi, atau poster acara."
+      }
     },
     "android": {
+      "package": "id.gofest.mobile",
       "adaptiveIcon": {
-        "backgroundColor": "#EFF1F3",
+        "backgroundColor": "#FFFFFF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": true,
+      "permissions": [
+        "CAMERA"
+      ]
     },
     "web": {
       "output": "single",
@@ -28,19 +36,31 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#8FB8F5",
+          "backgroundColor": "#F7F8FA",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 280
+          "imageWidth": 240
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Gofest membutuhkan izin kamera untuk memindai kode QR tiket di pintu masuk acara."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Aplikasi membutuhkan akses ke galeri untuk memilih foto profil.",
-          "cameraPermission": "Aplikasi membutuhkan akses ke kamera untuk mengambil foto profil.",
+          "photosPermission": "Gofest membutuhkan akses galeri untuk mengunggah foto profil, logo, atau poster acara.",
+          "cameraPermission": "Gofest membutuhkan akses kamera untuk mengambil foto profil atau poster acara.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-secure-store",
+      "expo-font",
+      "expo-sharing",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,8 +1,7 @@
-import { Redirect } from "expo-router";
-import { useAuth } from "@/context/auth-context";
+import { Redirect } from 'expo-router';
+import { useAuth } from '@/auth/auth-context';
 
-export default function Index() {
-  const { isAuthenticated } = useAuth();
-
-  return <Redirect href={isAuthenticated ? "/(tabs)" : "/onboarding"} />;
+export default function IndexRedirect() {
+  const { isStaffOnly } = useAuth();
+  return <Redirect href={isStaffOnly ? '/staff' : '/(tabs)'} />;
 }
